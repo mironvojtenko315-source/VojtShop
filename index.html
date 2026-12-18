@@ -1,0 +1,836 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>VojtShop</title>
+<meta name="claude:search" content="Тёмный сайт-витрина приложений на чёрном фоне. Посетитель листает карточки приложений и нажимает кнопку «Скачать». Строгий премиальный стиль: чёрный фон, тонкие линии, элегантный шрифт с засечками, приглушённый золотой акцент. Похоже на лендинг или каталог приложений разработчика.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Manrope:wght@300;400;500;600&display=swap">
+<style>
+  /* Layout: узкая шапка, крупный тезис в hero, затем сетка карточек приложений с тонкими линиями вместо теней. */
+  :root {
+    --bg: #050505;
+    --surface: #0c0c0d;
+    --surface-2: #121214;
+    --line: rgba(241, 237, 230, 0.09);
+    --line-strong: rgba(241, 237, 230, 0.18);
+    --fg: #f1ede6;
+    --muted: #8f8b84;
+    --gold: #c9b27c;
+    --font-display: "Bodoni Moda", "Didot", "Times New Roman", serif;
+    --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---------- Шапка ---------- */
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 26px;
+  }
+  .brand {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    font-weight: 400;
+  }
+  .nav { display: flex; gap: 28px; }
+  .nav a {
+    font-size: 0.72rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color .25s ease;
+  }
+  .nav a:hover, .nav a:focus-visible { color: var(--fg); outline: none; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
+    overflow: hidden;
+    background:
+      radial-gradient(60% 55% at 50% 0%, rgba(201, 178, 124, 0.10), transparent 70%),
+      radial-gradient(40% 40% at 85% 70%, rgba(241, 237, 230, 0.04), transparent 70%),
+      var(--bg);
+  }
+  .hero-inner {
+    padding-block: clamp(72px, 14vw, 168px) clamp(72px, 12vw, 140px);
+    max-width: 880px;
+  }
+  .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 0 0 28px;
+    font-weight: 500;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(2.5rem, 8.2vw, 5.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    margin: 0 0 32px;
+    text-wrap: balance;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .lead {
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: 1.05rem;
+    margin: 0 0 44px;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 30px;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: border-color .3s ease, background .3s ease, color .3s ease;
+  }
+  .cta:hover, .cta:focus-visible {
+    border-color: var(--gold);
+    background: rgba(201, 178, 124, 0.08);
+    outline: none;
+  }
+  .cta svg { width: 14px; height: 14px; }
+
+  /* ---------- Приложения ---------- */
+  .apps { padding-block: clamp(64px, 10vw, 120px); border-top: 1px solid var(--line); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(1.8rem, 4.4vw, 2.8rem);
+    line-height: 1.1;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .count {
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+    padding: 32px 28px 28px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    transition: border-color .35s ease, transform .35s ease;
+  }
+  .card:hover { border-color: rgba(201, 178, 124, 0.45); transform: translateY(-3px); }
+
+  .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .icon { width: 76px; height: 76px; flex: none; object-fit: contain; }
+  .tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+
+  .card h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.7rem;
+    margin: 0 0 8px;
+    letter-spacing: 0.01em;
+  }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; max-width: 34ch; }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 18px 0 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-top: auto;
+  }
+
+  .btn {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 15px 24px;
+    background: var(--fg);
+    color: #0a0a0a;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: background .3s ease, transform .2s ease;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--gold); outline: none; }
+  .btn:active { transform: scale(0.985); }
+  .btn svg { width: 15px; height: 15px; flex: none; }
+  .btn.soon, .btn.soon:hover { background: transparent; color: var(--muted); border: 1px solid var(--line-strong); cursor: default; }
+
+  /* ---------- Подвал ---------- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 36px;
+    font-size: 0.74rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .modal[hidden] { display: none; }
+  body.lock { overflow: hidden; }
+  .modal {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px max(20px, env(safe-area-inset-right, 0px)) 20px max(20px, env(safe-area-inset-left, 0px));
+    background: transparent;
+    animation: fade .25s ease;
+  }
+  .sheet {
+    position: relative; width: 100%; max-width: 420px;
+    padding: 36px 28px 28px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line-strong); border-radius: 24px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(201, 178, 124, 0.12);
+    animation: rise .3s ease;
+  }
+  .sheet h3 { font-family: var(--font-display); font-weight: 400; font-size: 2rem; margin: 0 0 26px; }
+  .sheet .eyebrow { margin-bottom: 8px; }
+  .close {
+    position: absolute; top: 14px; right: 14px; width: 40px; height: 40px;
+    display: grid; place-items: center; border-radius: 50%;
+    background: transparent; color: var(--muted); border: 1px solid var(--line); cursor: pointer;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .close svg { width: 14px; height: 14px; }
+  .close:hover, .close:focus-visible { color: var(--fg); border-color: var(--line-strong); outline: none; }
+  .opts { display: grid; gap: 12px; }
+  .opt {
+    display: grid; grid-template-columns: 1fr; gap: 2px;
+    padding: 18px 22px; border: 1px solid var(--line-strong); border-radius: 16px;
+    background: rgba(241, 237, 230, 0.03); cursor: pointer;
+    transition: border-color .25s ease, background .25s ease;
+  }
+  .opt:hover, .opt:focus-visible { border-color: var(--gold); background: rgba(201, 178, 124, 0.08); outline: none; }
+  .opt-name { font-family: var(--font-display); font-size: 1.35rem; }
+  .opt-sub { font-size: 0.74rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+  .opt-note { font-size: 0.8rem; color: var(--gold); }
+  .opt-note:empty { display: none; }
+  .opt.off { opacity: 0.55; cursor: default; }
+  .opt.off:hover { border-color: var(--line-strong); background: rgba(241, 237, 230, 0.03); }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .foot { align-items: center; }
+  .tg { display: block; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+  .tg img { display: block; width: 100%; height: 100%; }
+  .tg:hover, .tg:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(201, 178, 124, 0.6); outline: none; }
+  .tg.x { box-shadow: 0 0 0 1px var(--line-strong); }
+  .tg.x:hover, .tg.x:focus-visible { box-shadow: 0 0 0 1px rgba(201, 178, 124, 0.6); }
+  .social { display: flex; align-items: center; gap: 14px; }
+
+  .hero .wrap { position: relative; }
+  .orb { position: relative; width: min(100%, 300px); aspect-ratio: 1; margin: 4px auto 0; }
+  .orb::before { pointer-events: none; content: ""; position: absolute; inset: -8%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.07), transparent 72%); }
+  .orb canvas { position: relative; display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+  @media (max-width: 899px) { .hero-inner { padding-top: 24px; } }
+  @media (min-width: 900px) {
+    .orb { position: absolute; right: max(20px, env(safe-area-inset-right, 0px)); top: 36px; width: min(500px, 44vw); margin: 0; }
+    .hero-inner { max-width: 540px; }
+  }
+
+  @media (max-width: 560px) {
+    .nav { gap: 18px; }
+    .brand { letter-spacing: 0.24em; font-size: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+    .card:hover { transform: none; }
+  }
+</style>
+
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#top">VojtShop</a>
+      <nav class="nav" aria-label="Разделы">
+        <a href="#apps">Приложения</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </header>
+
+    <div class="orb" aria-hidden="true"><canvas id="orb"></canvas></div>
+
+    <div class="hero-inner" id="top">
+      <p class="eyebrow">Коллекция приложений</p>
+      <h1>Будущее <em>в кармане</em></h1>
+      <p class="lead">Выберите приложение и скачайте.</p>
+      <a class="cta" href="#apps">
+        Смотреть приложения
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M8 2v11M3 8.5 8 13.5l5-5"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="apps" id="apps">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Скачать</h2>
+        <span class="count">3 приложения</span>
+      </div>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="card-top">
+            <img class="icon" src="img/vojtmi.png" alt="VojtMi" width="76" height="76">
+            </div>
+          <div>
+            <h3>VojtMi</h3>
+          </div>
+          <a class="btn" href="#" data-app="VojtMi">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8.5M4 7.5l4 4 4-4M3 14h10"/></svg>
+            <span>Скачать</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <img class="icon" src="img/vojtwx.png" alt="VojtWX" width="76" height="76">
+            </div>
+          <div>
+            <h3>VojtWX</h3>
+          </div>
+          <a class="btn" href="#" data-app="VojtWX">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8.5M4 7.5l4 4 4-4M3 14h10"/></svg>
+            <span>Скачать</span>
+          </a>
+        </article>
+
+        <article class="card">
+          <div class="card-top">
+            <img class="icon" src="img/vojtbr.png" alt="VojtBR" width="76" height="76">
+            
+          </div>
+          <div>
+            <h3>VojtBR</h3>
+          </div>
+          <a class="btn" href="#" data-app="VojtBR">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v8.5M4 7.5l4 4 4-4M3 14h10"/></svg>
+            <span>Скачать</span>
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap foot">
+    <span>© 2026 VojtShop</span>
+    <div class="social">
+      <a class="tg" href="#contact" aria-label="Telegram"><img src="img/telegram.jpg" alt="Telegram" width="44" height="44"></a>
+      <a class="tg x" href="#contact" aria-label="X"><img src="img/x.png" alt="X" width="44" height="44"></a>
+      <a class="tg" href="#contact" aria-label="Discord"><img src="img/discord.png" alt="Discord" width="44" height="44"></a>
+    </div>
+    
+  </div>
+</footer>
+
+<div class="modal" id="dl-modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dl-title">
+    <button class="close" type="button" data-close aria-label="Закрыть">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg>
+    </button>
+    <p class="eyebrow">Скачать для</p>
+    <h3 id="dl-title">VojtMi</h3>
+    <div class="opts">
+      <a class="opt" id="dl-android" target="_blank" rel="noopener">
+        <span class="opt-name">Android</span>
+        <span class="opt-sub">Загрузить APK</span>
+        <span class="opt-note"></span>
+      </a>
+      <a class="opt" id="dl-ios" target="_blank" rel="noopener">
+        <span class="opt-name">iPhone</span>
+        <span class="opt-sub">Загрузить из App Store</span>
+        <span class="opt-note"></span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Ссылки на скачивание. Вставьте сюда адреса: android — файл .apk, ios — App Store или TestFlight.
+  var LINKS = {
+    VojtMi: { android: '', ios: '' },
+    VojtWX: { android: '', ios: '' },
+    VojtBR: { android: '', ios: '' }
+  };
+
+  var modal = document.getElementById('dl-modal');
+  var modalTitle = document.getElementById('dl-title');
+  var optAndroid = document.getElementById('dl-android');
+  var optIos = document.getElementById('dl-ios');
+  var lastFocus = null;
+
+  function setOption(el, url) {
+    var note = el.querySelector('.opt-note');
+    if (url) {
+      el.href = url;
+      el.removeAttribute('aria-disabled');
+      el.classList.remove('off');
+      note.textContent = '';
+    } else {
+      el.removeAttribute('href');
+    }
+  }
+  function openModal(app) {
+    var l = LINKS[app] || {};
+    modalTitle.textContent = app;
+    setOption(optAndroid, l.android);
+    setOption(optIos, l.ios);
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add('lock');
+    optAndroid.focus();
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('lock');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  document.querySelectorAll('.btn[data-app]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      openModal(btn.getAttribute('data-app'));
+    });
+  });
+  modal.addEventListener('click', function (e) {
+    if (e.target === modal || e.target.closest('[data-close]')) closeModal();
+  });
+  [optAndroid, optIos].forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (!a.getAttribute('href')) { e.preventDefault(); return; }
+      setTimeout(closeModal, 150);
+    });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  // Sphere of white dots: rotating, with a travelling shimmer and occasional sparkles.
+  (function () {
+    var canvas = document.getElementById('orb');
+    if (!canvas || !canvas.getContext) return;
+    var ctx = canvas.getContext('2d');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var N = window.innerWidth < 600 ? 3600 : 6000;
+    // Land mask fallback (1 degree grid, packed bits). Replaced by exact borders once they load.
+    var MASK = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/8AP///4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/////////8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH//////////+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB///z///////+AAAAAP/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD//8f///////+AAAAA//gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB//gf////////AAAAAP4AAAAAAAAAAAAAIAAAAAAAAAAAAAAAAAAAAAAAAAAA/8AAf///////AAAAAAAAAAAAABgAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAAAAAB+AAAAP//8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/////+AAAAAAAAAAAAH4AAAP///+AAAAAAAAAAAAAAAAAAAAD+AAAAAAAAAP/////+AAAAAAAAAAAAfwAAP///////wAAAAAAAAAAAAAAAAAP8AAAAB//gAH/////8AAAAAAAAAAAA/AB/////////wAHgAAAAAAAAAAAAAAAAAAAAP//wAD/////4AAAAAAAAAAAB8AH/////////4H//gAAAAAAAH/wAAAAP/gAAD//4AB/////4AAAAAAD8AAAAAAP//////////////gAAAAAB//////wP/+AAAD/+AB/////wAAAAAB//4AAAAAf/////////////////w4AD////////8ED/8AP/AB/////AAAAAAH///wP///////////////////////wP////////////4AD/wA///4AAAAAAAP////////////////////////////8f////////////4AH/8A///AAAAAAAAf////////////////////////////4/////////////wAf/4Af/8AAf4AAAA////////////////////////////AAf////////////gAD/4AP/wAA/8AAAB/4/////////////////////////+AAP////////////AAA/wAH/gAADgAAAH/h/////////////////////////8AAH///////////+AAAAAAD/gAAAAAAA/+D/////////////////////////wAAD///////////8AA/AAAB/AAAAAAAB//H//////////////////////4H+AAAA///////////4AA//AAAPAAAAAAAB/+D9/////////////////////gB4AAAAf/AB///////wAA//wAAAAAAAAAAB//AB/////////////////////AAAAAAAP4AAP//////4AA//4AAAAAAAAAYA5+A///////////////////8AAAAAAAAAfgAAD//////4AA//8AAAAAAAAA8AA+A///////////////////wAAAAAAAAA8AAAA///////wA//+AAAAAAAAA8AM8H///////////////////AAAAAAAAADwAAAAf//////+B///AAAAAAAAAeAMQH//////////////////8AAAAAAAAAAAAAAAP///////B///gAAAAAAADPAEB///////////////////8AAAAAAAAAAAAAAAH///////h///wAAAAAAAPHAP/////////////////////4AAAAAAAAAAAAAAD///////z///4AAAAAAAPPx//////////////////////4AAAAAAAAAAAAAAB///////////8AAAAAAAAPz//////////////////////4AAAAAAAAAAAAAAA///////////mAAAAAAAAAf//////////////////////4AAAAAAAAAAAAAAAP/////////APAAAAAAAAB///////////////////////wAAAAAAAAAAAAAAAP/////////gfgAAAAAAAP///////////////////////wAAAAAAAAAAAAAAAP/////////4fgAAAAAAAH///////////////////////gAAAAAAAAAAAAAAAP/////////8AAAAAAAAAD///////////////////////AAAAAAAAAAAAAAAAP/////////8AAAAAAAAAB//v//A//B//////////////AAAAAAAAAAAAAAAAP/////////wAAAAAAAAAB//H/+AP+B/////////////8DAAAAAAAAAAAAAAAP////////wAAAAAAAAAA7/jj/8AH/B/////////////4HgAAAAAAAAAAAAAAP////////wAAAAAAAAAH/4Bw/8AB/h////////////+AHAAAAAAAAAAAAAAAP////////gAAAAAAAAAH/4A8f8PA/x////////////8AAAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/gAHOP///w///////////v4AMAAAAAAAAAAAAAAAP///////8AAAAAAAAAAH/AACOP///g//////////+LwAMAAAAAAAAAAAAAAAH///////4AAAAAAAAAAH/AAAHH///g//////////8B4AMAAAAAAAAAAAAAAAH///////4AAAAAAAAAAH+AAAGH///h//////////+w4AYAAAAAAAAAAAAAAAD///////wAAAAAAAAAAA4f+AAB8//////////////w8B4AAAAAAAAAAAAAAAB///////wAAAAAAAAAAAx/+AAAA//////////////A4f4AAAAAAAAAAAAAAAA///////gAAAAAAAAAAB//8AAAA//////////////AB+AAAAAAAAAAAAAAAAAf/////+AAAAAAAAAAAD//+AAAB//////////////AD4AAAAAAAAAAAAAAAAAH/////8AAAAAAAAAAAH///4HAB//////////////gDAAAAAAAAAAAAAAAAAAD/////4AAAAAAAAAAAP///8P4D//////////////wAAAAAAAAAAAAAAAAAAAD/////4AAAAAAAAAAAP/////////////////////wAAAAAAAAAAAAAAAAAAAB////g8AAAAAAAAAAAP/////////P///////////wAAAAAAAAAAAAAAAAAAAB///AAcAAAAAAAAAAA//////////n///////////gAAAAAAAAAAAAAAAAAAAA//+AAMAAAAAAAAAAB///////9//z///////////gAAAAAAAAAAAAAAAAAAAA//+AAMAAAAAAAAAAD///////8//wP//////////AAAAAAAAAAAAAAAAAAAAAf/+AAAAAAAAAAAAAD///////+//8Z//////////AAAAAAAAAAAAAAAAAAAAAA/+AAAAAAAAAAAAAH///////+f/8cAf///////8QAAAAAAAAAAAAAAAAAAAAAf8AAAAAAAAAAAAAH////////P//+AP///////4wAAAAAAAAAAAAAAAAAAAAAP+AA+AAAAAAAAAAP////////P///AH///////gQAAAAAAAAAAAAAAAAAAAAAH+AADgAAAAAAAAAf////////n//+AD//4P//YAAAAAAAAAAAAAAAAAAAAAAAH+B4A4AAAAAAAAAf////////n//8AAf/4H/+AAAAAAAAAAAAAAAAAAAAAAAAH/B4ABwAAAAAAAAP////////j//8AAf/wH/8IAAAAAAAAAAAAAAAAAAAAAAAB/j4AD4AAAAAAAAP////////z//4AAf/AD/8QAQAAAAAAAAAAAAAAAAAAAAAAf/wAAAAAAAAAAAP////////5//wAAf+AD/+AAwAAAAAAAAAAAAAAAAAAAAAAH/wAAAAAAAAAAAf////////5//AAAf8AB/+AAwAAAAAAAAAAAAAAAAAAAAAAAP/AAAAAAAAAAAf////////8/8AAAP4AAP/gAwAAAAAAAAAAAAAAAAAAAAAAAH/gAAAAAAAAAAf////////+fwAAAPwAAP/gAwAAAAAAAAAAAAAAAAAAAAAAAA/gAAAAAAAAAAf/////////eAAAAPwAAP/gAYAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAf/////////AAAAAHwAAM/gAAAAAAAAAAAAAAAAAAAAAAAAAAHgBAAAAAAAAAP/////////gYAAAHwAAAfgAAAAAAAAAAAAAAAAAAAAAAAAAADgP/+AAAAAAAH//////////4AAADwAAAPAAAAAAAAAAAAAAAAAAAAAAAAAAAAwf//AAAAAAAD//////////4AAADgAAMEAAAAAAAAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAB//////////wAAABIAAMAAAHAAAAAAAAAAAAAAAAAAAAAAAAAGf//gAAAAAAA//////////wAAAAMAAEAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAf//4AAAAAAAf/////////gAAAAMAADAAIDAAAAAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAH/B///////gAAAAAAADgAeAAAAAAAAAAAAAAAAAAAAAAAAAAA////wAAAAAACAA///////AAAAAAAAxgA+AAAAAAAAAAAAAAAAAAAAAAAAAAA////4AAAAAAAAAD/////+AAAAAAAA9wB8AAAAAAAAAAAAAAAAAAAAAAAAAAA////8AAAAAAAAAD/////8AAAAAAAAewD8AAAAAAAAAAAAAAAAAAAAAAAAAAB////8AAAAAAAAAH/////4AAAAAAAAPQf8AAAAAAAAAAAAAAAAAAAAAAAAAAD////+AAAAAAAAAH/////wAAAAAAAAHgf+8AAAAAAAAAAAAAAAAAAAAAAAAAD/////AAAAAAAAAH/////gAAAAAAAADwf84AAAAAAAAAAAAAAAAAAAAAAAAAD/////gAAAAAAAAD/////AAAAAAAAAD4f54B4AAAAAAAAAAAAAAAAAAAAAAAD/////8AAAAAAAAD////+AAAAAAAAAB8P5wA74AAAAAAAAAAAAAAAAAAAAAAD//////4AAAAAAAB////8AAAAAAAAAA8DxwAf+AAAAAAAAAAAAAAAAAAAAAAH//////+AAAAAAAA////8AAAAAAAAAAcABQAH/gAAAAAAAAAAAAAAAAAAAAAH///////gAAAAAAA////4AAAAAAAAAAMAAAAB/4AAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///4AAAAAAAAAAD4AAAA/8AAAAAAAAAAAAAAAAAAAAAD///////gAAAAAAAf///4AAAAAAAAAAD/AAAA/8AAAAAAAAAAAAAAAAAAAAAB///////gAAAAAAAf///8AAAAAAAAAAABAAAAeeAAAAAAAAAAAAAAAAAAAAAB///////AAAAAAAAf///8AAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAA///////AAAAAAAAf///8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA//////+AAAAAAAAP///8AAAAAAAAAAAAAAAACAAAAAAAAAAAAAAAAAAAAAAAf/////8AAAAAAAAf///+AQAAAAAAAAAAAABwCAAAAAAAAAAAAAAAAAAAAAAAP/////8AAAAAAAAf///+AwAAAAAAAAAAAAD8GAAAAAAAAAAAAAAAAAAAAAAAP/////4AAAAAAAA////+BwAAAAAAAAAAAAT8HAAAAAAAAAAAAAAAAAAAAAAAD/////4AAAAAAAA////8DwAAAAAAAAAAAB/8HwAAAAAAAAAAAAAAAAAAAAAAB/////4AAAAAAAA////4HwAAAAAAAAAAAD//HwAAAAAAAAAAAAAAAAAAAAAAA/////4AAAAAAAA////wPwAAAAAAAAAAAH///wAAAAAAAAAAAAAAAAAAAAAAAf////4AAAAAAAAf///gPgAAAAAAAAAAAP///wAAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf///APgAAAAAAAAAAA////4AAAAAAAAAAAAAAAAAAAAAAAP////wAAAAAAAAf//+APAAAAAAAAAAAD////+AAAAAAAAAAAAAAAAAAAAAAAP////gAAAAAAAAP//+AfAAAAAAAAAAAf/////AAAAAAAAAAAAAAAAAAAAAAAf////AAAAAAAAAP///APAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///4AAAAAAAAAP///APAAAAAAAAAAA//////gAAAAAAAAAAAAAAAAAAAAAAf///wAAAAAAAAAH//+AOAAAAAAAAAAA//////wAAAAAAAAAAAAAAAAAAAAAAf///gAAAAAAAAAH//4AEAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAA//////4AAAAAAAAAAAAAAAAAAAAAAf///AAAAAAAAAAH//4AAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAD//4AAAAAAAAAAAAAf/////8AAAAAAAAAAAAAAAAAAAAAAf//+AAAAAAAAAAB//wAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAAf//8AAAAAAAAAAB//gAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAAf//4AAAAAAAAAAB//AAAAAAAAAAAAAAf/////4AAAAAAAAAAAAAAAAAAAAAA///wAAAAAAAAAAA/8AAAAAAAAAAAAAAf/Af//wAAAAAAAAAAAAAAAAAAAAAA///gAAAAAAAAAAA/4AAAAAAAAAAAAAAP4AH//wAAAAAAAAAAAAAAAAAAAAAB///gAAAAAAAAAAAAAAAAAAAAAAAAAAAHAAE//gAAAAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/gAABAAAAAAAAAAAAAAAAAAB//4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAf/AAABgAAAAAAAAAAAAAAAAAD//wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/AAAA8AAAAAAAAAAAAAAAAAD//AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAA8AAAAAAAAAAAAAAAAAD/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAADAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAcAAAHAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAeAAAAAAAAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB4AAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAH+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAHgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAAAAAAAAAAAP///////wAAAAAAAAAAAAAAAAAAAAAAAAA+AAAAAAAAAAAAAAAAAAH/gAAf//////////AAAAAAAAAAAAAAAAAAAAAAAAB+AAAAAAAAAAAAAAAAD/////B///////////8AAAAAAAAAAAAAAAAAAAAAAAH8AAAAAAAAAAAAAAAf///////////////////4AAAAAAAAAAAAAAAAAAAAAAP8AAAAAAAAAf//////////////////////////4AAAAAAAAAAAAAAAAAAAAD/8AAAAAAAAf////////////////////////////4AAAAAAAAAAAAAAAAAAA//8AAAAAAAf/////////////////////////////8AAAAAAAAAAAAAAAP/////8AAAAAAf//////////////////////////////+AAAAAAAAAAA//////////+AAAAAP////////////////////////////////AAAAAAAAH/////////////gAAAA/////////////////////////////////gAAAAAD///////////////4AAAH/////////////////////////////////wAAAAB////////////////+AAAf//////////////////////////////////A////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////";
+    var maskBits = (function () {
+      try {
+        var bin = atob(MASK), o = new Uint8Array(bin.length);
+        for (var z = 0; z < bin.length; z++) o[z] = bin.charCodeAt(z);
+        return o;
+      } catch (err) { return null; }
+    })();
+    function embeddedLand(lat, lon) {
+      if (!maskBits) return false;
+      var col = Math.min(359, Math.max(0, Math.floor(lon + 180)));
+      var row = Math.min(179, Math.max(0, Math.floor(90 - lat)));
+      var bi = row * 360 + col;
+      return ((maskBits[bi >> 3] >> (7 - (bi & 7))) & 1) === 1;
+    }
+    var sampler = embeddedLand, pendingMask = false;
+    // Points evenly spread over the globe, each with its real latitude and longitude.
+    var pts = [];
+    var golden = Math.PI * (3 - Math.sqrt(5));
+    for (var i = 0; i < N; i++) {
+      var sinLat = 1 - (i / (N - 1)) * 2;
+      var cosLat = Math.sqrt(1 - sinLat * sinLat);
+      var lonR = golden * i;
+      pts.push({
+        x: cosLat * Math.sin(lonR), y: -sinLat, z: cosLat * Math.cos(lonR),
+        lat: Math.asin(sinLat) * 180 / Math.PI,
+        lon: (((lonR * 180 / Math.PI) % 360) + 540) % 360 - 180,
+        land: false, bold: false, ph: Math.random() * 6.2832
+      });
+    }
+    // Target dot positions that draw the V logo (flat list of x, y in sphere-radius units).
+    var VT = [-0.739,-0.642,-0.706,-0.642,-0.672,-0.642,-0.639,-0.642,-0.606,-0.642,-0.372,-0.642,-0.339,-0.642,-0.306,-0.642,-0.272,-0.642,0.261,-0.642,0.294,-0.642,0.328,-0.642,0.361,-0.642,0.394,-0.642,0.428,-0.642,0.461,-0.642,0.494,-0.642,0.528,-0.642,0.561,-0.642,0.594,-0.642,0.628,-0.642,0.661,-0.642,0.694,-0.642,0.728,-0.642,-0.722,-0.613,-0.689,-0.613,-0.656,-0.613,-0.622,-0.613,-0.589,-0.613,-0.356,-0.613,-0.322,-0.613,-0.289,-0.613,-0.256,-0.613,0.244,-0.613,0.278,-0.613,0.311,-0.613,0.344,-0.613,0.378,-0.613,0.411,-0.613,0.444,-0.613,0.478,-0.613,0.511,-0.613,0.544,-0.613,0.578,-0.613,0.611,-0.613,0.644,-0.613,0.678,-0.613,0.711,-0.613,-0.706,-0.584,-0.672,-0.584,-0.639,-0.584,-0.606,-0.584,-0.572,-0.584,-0.339,-0.584,-0.306,-0.584,-0.272,-0.584,-0.239,-0.584,0.228,-0.584,0.261,-0.584,0.294,-0.584,0.328,-0.584,0.361,-0.584,0.394,-0.584,0.428,-0.584,0.461,-0.584,0.494,-0.584,0.528,-0.584,0.561,-0.584,0.594,-0.584,0.628,-0.584,0.661,-0.584,0.694,-0.584,-0.689,-0.556,-0.656,-0.556,-0.622,-0.556,-0.589,-0.556,-0.556,-0.556,-0.322,-0.556,-0.289,-0.556,-0.256,-0.556,-0.222,-0.556,0.211,-0.556,0.244,-0.556,0.278,-0.556,0.311,-0.556,0.344,-0.556,0.378,-0.556,0.411,-0.556,0.444,-0.556,0.478,-0.556,0.511,-0.556,0.544,-0.556,0.578,-0.556,0.611,-0.556,0.644,-0.556,0.678,-0.556,-0.672,-0.527,-0.639,-0.527,-0.606,-0.527,-0.572,-0.527,-0.539,-0.527,-0.306,-0.527,-0.272,-0.527,-0.239,-0.527,-0.206,-0.527,0.194,-0.527,0.228,-0.527,0.261,-0.527,0.294,-0.527,0.328,-0.527,0.361,-0.527,0.394,-0.527,0.428,-0.527,0.461,-0.527,0.494,-0.527,0.528,-0.527,0.561,-0.527,0.594,-0.527,0.628,-0.527,0.661,-0.527,-0.656,-0.498,-0.622,-0.498,-0.589,-0.498,-0.556,-0.498,-0.522,-0.498,-0.289,-0.498,-0.256,-0.498,-0.222,-0.498,-0.189,-0.498,0.178,-0.498,0.211,-0.498,0.244,-0.498,0.278,-0.498,0.311,-0.498,0.511,-0.498,0.544,-0.498,0.578,-0.498,0.611,-0.498,0.644,-0.498,-0.639,-0.469,-0.606,-0.469,-0.572,-0.469,-0.539,-0.469,-0.506,-0.469,-0.272,-0.469,-0.239,-0.469,-0.206,-0.469,-0.172,-0.469,0.161,-0.469,0.194,-0.469,0.228,-0.469,0.261,-0.469,0.494,-0.469,0.528,-0.469,0.561,-0.469,0.594,-0.469,0.628,-0.469,-0.622,-0.44,-0.589,-0.44,-0.556,-0.44,-0.522,-0.44,-0.489,-0.44,-0.256,-0.44,-0.222,-0.44,-0.189,-0.44,-0.156,-0.44,-0.122,-0.44,0.144,-0.44,0.178,-0.44,0.211,-0.44,0.244,-0.44,0.478,-0.44,0.511,-0.44,0.544,-0.44,0.578,-0.44,0.611,-0.44,-0.606,-0.411,-0.572,-0.411,-0.539,-0.411,-0.506,-0.411,-0.239,-0.411,-0.206,-0.411,-0.172,-0.411,-0.139,-0.411,0.128,-0.411,0.161,-0.411,0.194,-0.411,0.228,-0.411,0.461,-0.411,0.494,-0.411,0.528,-0.411,0.561,-0.411,0.594,-0.411,-0.589,-0.382,-0.556,-0.382,-0.522,-0.382,-0.489,-0.382,-0.456,-0.382,-0.222,-0.382,-0.189,-0.382,-0.156,-0.382,-0.122,-0.382,-0.089,-0.382,0.111,-0.382,0.144,-0.382,0.178,-0.382,0.211,-0.382,0.444,-0.382,0.478,-0.382,0.511,-0.382,0.544,-0.382,0.578,-0.382,-0.572,-0.354,-0.539,-0.354,-0.506,-0.354,-0.472,-0.354,-0.439,-0.354,-0.206,-0.354,-0.172,-0.354,-0.139,-0.354,-0.106,-0.354,0.094,-0.354,0.128,-0.354,0.161,-0.354,0.194,-0.354,0.428,-0.354,0.461,-0.354,0.494,-0.354,0.528,-0.354,0.561,-0.354,-0.556,-0.325,-0.522,-0.325,-0.489,-0.325,-0.456,-0.325,-0.422,-0.325,-0.189,-0.325,-0.156,-0.325,-0.122,-0.325,-0.089,-0.325,0.078,-0.325,0.111,-0.325,0.144,-0.325,0.178,-0.325,0.411,-0.325,0.444,-0.325,0.478,-0.325,0.511,-0.325,0.544,-0.325,-0.539,-0.296,-0.506,-0.296,-0.472,-0.296,-0.439,-0.296,-0.406,-0.296,-0.172,-0.296,-0.139,-0.296,-0.106,-0.296,-0.072,-0.296,0.061,-0.296,0.094,-0.296,0.128,-0.296,0.161,-0.296,0.394,-0.296,0.428,-0.296,0.461,-0.296,0.494,-0.296,0.528,-0.296,-0.522,-0.267,-0.489,-0.267,-0.456,-0.267,-0.422,-0.267,-0.389,-0.267,-0.156,-0.267,-0.122,-0.267,-0.089,-0.267,-0.056,-0.267,-0.022,-0.267,0.044,-0.267,0.078,-0.267,0.111,-0.267,0.144,-0.267,0.178,-0.267,0.378,-0.267,0.411,-0.267,0.444,-0.267,0.478,-0.267,0.511,-0.267,-0.506,-0.238,-0.472,-0.238,-0.439,-0.238,-0.406,-0.238,-0.372,-0.238,-0.139,-0.238,-0.106,-0.238,-0.072,-0.238,-0.039,-0.238,-0.006,-0.238,0.028,-0.238,0.061,-0.238,0.094,-0.238,0.128,-0.238,0.361,-0.238,0.394,-0.238,0.428,-0.238,0.461,-0.238,0.494,-0.238,-0.489,-0.209,-0.456,-0.209,-0.422,-0.209,-0.389,-0.209,-0.356,-0.209,-0.122,-0.209,-0.089,-0.209,-0.056,-0.209,-0.022,-0.209,0.011,-0.209,0.044,-0.209,0.078,-0.209,0.111,-0.209,0.144,-0.209,0.378,-0.209,0.411,-0.209,0.444,-0.209,0.478,-0.209,-0.472,-0.18,-0.439,-0.18,-0.406,-0.18,-0.372,-0.18,-0.339,-0.18,-0.106,-0.18,-0.072,-0.18,-0.039,-0.18,-0.006,-0.18,0.028,-0.18,0.061,-0.18,0.094,-0.18,0.328,-0.18,0.361,-0.18,0.394,-0.18,0.428,-0.18,0.461,-0.18,-0.456,-0.151,-0.422,-0.151,-0.389,-0.151,-0.356,-0.151,-0.322,-0.151,-0.089,-0.151,-0.056,-0.151,-0.022,-0.151,0.011,-0.151,0.044,-0.151,0.078,-0.151,0.311,-0.151,0.344,-0.151,0.378,-0.151,0.411,-0.151,0.444,-0.151,-0.439,-0.123,-0.406,-0.123,-0.372,-0.123,-0.339,-0.123,-0.306,-0.123,-0.072,-0.123,-0.039,-0.123,-0.006,-0.123,0.028,-0.123,0.061,-0.123,0.294,-0.123,0.328,-0.123,0.361,-0.123,0.394,-0.123,0.428,-0.123,-0.422,-0.094,-0.389,-0.094,-0.356,-0.094,-0.322,-0.094,-0.289,-0.094,-0.056,-0.094,-0.022,-0.094,0.011,-0.094,0.044,-0.094,0.078,-0.094,0.278,-0.094,0.311,-0.094,0.344,-0.094,0.378,-0.094,0.411,-0.094,-0.406,-0.065,-0.372,-0.065,-0.339,-0.065,-0.306,-0.065,-0.272,-0.065,-0.039,-0.065,-0.006,-0.065,0.028,-0.065,0.061,-0.065,0.261,-0.065,0.294,-0.065,0.328,-0.065,0.361,-0.065,0.394,-0.065,-0.389,-0.036,-0.356,-0.036,-0.322,-0.036,-0.289,-0.036,-0.256,-0.036,-0.022,-0.036,0.011,-0.036,0.044,-0.036,0.078,-0.036,0.244,-0.036,0.278,-0.036,0.311,-0.036,0.344,-0.036,0.378,-0.036,-0.372,-0.007,-0.339,-0.007,-0.306,-0.007,-0.272,-0.007,-0.239,-0.007,-0.006,-0.007,0.028,-0.007,0.061,-0.007,0.094,-0.007,0.228,-0.007,0.261,-0.007,0.294,-0.007,0.328,-0.007,0.361,-0.007,-0.356,0.022,-0.322,0.022,-0.289,0.022,-0.256,0.022,-0.222,0.022,0.011,0.022,0.044,0.022,0.078,0.022,0.111,0.022,0.244,0.022,0.278,0.022,0.311,0.022,0.344,0.022,-0.339,0.051,-0.306,0.051,-0.272,0.051,-0.239,0.051,-0.206,0.051,0.028,0.051,0.061,0.051,0.094,0.051,0.128,0.051,0.161,0.051,0.194,0.051,0.228,0.051,0.261,0.051,0.294,0.051,0.328,0.051,-0.322,0.079,-0.289,0.079,-0.256,0.079,-0.222,0.079,-0.189,0.079,0.044,0.079,0.078,0.079,0.111,0.079,0.144,0.079,0.178,0.079,0.211,0.079,0.244,0.079,0.278,0.079,0.311,0.079,-0.306,0.108,-0.272,0.108,-0.239,0.108,-0.206,0.108,-0.172,0.108,0.061,0.108,0.094,0.108,0.128,0.108,0.161,0.108,0.194,0.108,0.228,0.108,0.261,0.108,0.294,0.108,-0.289,0.137,-0.256,0.137,-0.222,0.137,-0.189,0.137,-0.156,0.137,0.078,0.137,0.111,0.137,0.144,0.137,0.178,0.137,0.211,0.137,0.244,0.137,0.278,0.137,-0.272,0.166,-0.239,0.166,-0.206,0.166,-0.172,0.166,-0.139,0.166,0.094,0.166,0.128,0.166,0.161,0.166,0.194,0.166,0.228,0.166,0.261,0.166,-0.256,0.195,-0.222,0.195,-0.189,0.195,-0.156,0.195,-0.122,0.195,0.111,0.195,0.144,0.195,0.178,0.195,0.211,0.195,0.244,0.195,-0.239,0.224,-0.206,0.224,-0.172,0.224,-0.139,0.224,0.094,0.224,0.128,0.224,0.161,0.224,0.194,0.224,0.228,0.224,-0.222,0.253,-0.189,0.253,-0.156,0.253,-0.122,0.253,0.111,0.253,0.144,0.253,0.178,0.253,0.211,0.253,-0.206,0.282,-0.172,0.282,0.061,0.282,0.094,0.282,0.128,0.282,0.161,0.282,0.194,0.282,-0.189,0.31,-0.156,0.31,0.078,0.31,0.111,0.31,0.144,0.31,0.178,0.31,0.028,0.339,0.061,0.339,0.094,0.339,0.128,0.339,0.161,0.339,0.044,0.368,0.078,0.368,0.111,0.368,0.144,0.368,-0.006,0.397,0.028,0.397,0.061,0.397,0.094,0.397,0.128,0.397,-0.022,0.426,0.011,0.426,0.044,0.426,0.078,0.426,0.111,0.426,-0.039,0.455,-0.006,0.455,0.028,0.455,0.061,0.455,0.094,0.455,-0.056,0.484,-0.022,0.484,0.011,0.484,0.044,0.484,0.078,0.484,-0.072,0.512,-0.039,0.512,-0.006,0.512,0.028,0.512,0.061,0.512,-0.056,0.541,-0.022,0.541,0.011,0.541,0.044,0.541,-0.039,0.57,-0.006,0.57,0.028,0.57,-0.022,0.599,0.011,0.599];
+    // Bold dots sit on land. All bold dots, plus extra ordinary dots, periodically flow into the V and back.
+    var bold = [];
+    function buildBold() {
+      var lands = [], a0;
+      for (a0 = 0; a0 < pts.length; a0++) { pts[a0].bold = false; pts[a0].v = false; if (pts[a0].land) lands.push(pts[a0]); }
+      var nT = VT.length / 2;
+      var stepB = Math.max(2, Math.round(lands.length / 150));
+      bold = [];
+      for (a0 = 0; a0 < lands.length; a0 += stepB) { lands[a0].bold = true; bold.push(lands[a0]); }
+      var vd = bold.slice(0, nT);
+      var rest = [];
+      for (a0 = 0; a0 < pts.length; a0++) if (!pts[a0].bold) rest.push(pts[a0]);
+      for (a0 = rest.length - 1; a0 > 0; a0--) {
+        var r0 = Math.floor(Math.random() * (a0 + 1));
+        var t0 = rest[a0]; rest[a0] = rest[r0]; rest[r0] = t0;
+      }
+      for (a0 = 0; vd.length < nT && a0 < rest.length; a0++) vd.push(rest[a0]);
+      for (a0 = vd.length - 1; a0 > 0; a0--) {
+        var r1 = Math.floor(Math.random() * (a0 + 1));
+        var t1 = vd[a0]; vd[a0] = vd[r1]; vd[r1] = t1;
+      }
+      for (var k = 0; k < vd.length; k++) {
+        var q0 = vd[k];
+        q0.v = true;
+        q0.tx = VT[2 * k];
+        q0.ty = VT[2 * k + 1];
+        q0.dl = Math.random() * 0.4;
+      }
+    }
+    function applyMask() {
+      for (var m0 = 0; m0 < pts.length; m0++) pts[m0].land = !!sampler(pts[m0].lat, pts[m0].lon);
+      buildBold();
+    }
+    applyMask();
+    function ss(v) { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); }
+    // Timeline in ms since the sequence started: V forms, holds with lightning, dissolves.
+    var DUR = 6300, PERIOD = 12000;
+    var seqStart = null, seqId = 0, manualStart = -1, manualId = 0;
+    function morph(q) {
+      if (q < 0) return 0;
+      if (q < 1700) return ss(q / 1700);
+      if (q < 4600) return 1;
+      if (q < 6300) return 1 - ss((q - 4600) / 1700);
+      return 0;
+    }
+    // Lightning: two flashes right after the V has formed.
+    var FLASH = [[1800, 800], [3000, 800]];
+    var bolts = [], boltId = -1;
+    function makeBolt(x0, y0, x1, y1, segs, jit) {
+      var out = [[x0, y0]];
+      var bx = x1 - x0, by = y1 - y0, bl = Math.sqrt(bx * bx + by * by);
+      var nx = -by / bl, ny = bx / bl;
+      for (var n = 1; n < segs; n++) {
+        var f = n / segs;
+        var o = (n % 2 ? 1 : -1) * jit * (0.6 + Math.random() * 0.8);
+        out.push([x0 + bx * f + nx * o, y0 + by * f + ny * o]);
+      }
+      out.push([x1, y1]);
+      return out;
+    }
+    function buildBolts() {
+      var r1 = Math.random() * 0.2 - 0.1;
+      bolts = [
+        makeBolt(0.8, -0.35, 1.05, 0.45 + r1, 5, 0.1),
+        makeBolt(-0.58, 0.0, -1.05, 0.5 + r1, 5, 0.1),
+        makeBolt(0.1, 0.6, 0.55, 1.0, 4, 0.1)
+      ];
+    }
+    function flashState(t, q) {
+      if (manualStart >= 0 && t - manualStart < 800) {
+        var mid = 100000 + manualId;
+        if (mid !== boltId) { boltId = mid; buildBolts(); }
+        return (t - manualStart) / 800;
+      }
+      for (var k2 = 0; k2 < FLASH.length; k2++) {
+        var fs = FLASH[k2][0], fd = FLASH[k2][1];
+        if (q >= fs && q < fs + fd) {
+          var id = seqId * 10 + k2;
+          if (id !== boltId) { boltId = id; buildBolts(); }
+          return (q - fs) / fd;
+        }
+      }
+      return -1;
+    }
+    var yaw = -0.7, pitch = -0.4, vel = 0, lastFrame = 0, dragging = false;
+    var px = 0, dpr = 1, running = false, raf = 0;
+    function draw(t) {
+      if (!px) return;
+      ctx.clearRect(0, 0, px, px);
+      var c = px / 2, R = px * 0.45, base = px * 0.0034;
+      var q = -1;
+      if (!reduce) {
+        if (seqStart === null) seqStart = t;
+        if (t - seqStart >= PERIOD) { seqStart = t; seqId++; }
+        q = t - seqStart;
+      }
+      if (pendingMask && (reduce || q >= DUR)) { pendingMask = false; applyMask(); }
+      var m = reduce ? 0 : morph(q);
+      var fu = reduce ? -1 : flashState(t, q), fl = 0, grow = 0;
+      if (fu >= 0) {
+        grow = Math.min(1, fu / 0.15);
+        fl = (1 - fu) * (0.5 + 0.5 * Math.sin(t * 0.07));
+      }
+      var a = yaw, tilt = pitch;
+      var ca = Math.cos(a), sa = Math.sin(a), ct = Math.cos(tilt), st = Math.sin(tilt);
+      for (var i = 0; i < pts.length; i++) {
+        var p = pts[i];
+        var x1 = p.x * ca + p.z * sa;
+        var z1 = -p.x * sa + p.z * ca;
+        var y2 = p.y * ct - z1 * st;
+        var z2 = p.y * st + z1 * ct;
+        var depth = (z2 + 1) / 2;
+        var vis = ss((z2 + 0.1) / 0.3);
+        var wave = 0.5 + 0.5 * Math.sin(t * 0.0017 + y2 * 3.4 + x1 * 2.2 + p.ph * 0.3);
+        var spark = Math.pow(Math.max(0, Math.sin(t * 0.0032 + p.ph * 7)), 28);
+        var sx = x1, sy = y2, alpha, rad;
+        if (p.bold) {
+          alpha = ((0.35 + 0.65 * Math.pow(depth, 1.2)) * (0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 0.004 + p.ph * 3 + y2 * 5))) + spark * 0.5) * vis;
+          rad = base * (1.5 + 1.0 * depth) * (1 + spark * 0.5);
+        } else if (p.land) {
+          alpha = ((0.18 + 0.82 * Math.pow(depth, 1.3)) * (0.5 + 0.5 * wave) * (1 - 0.3 * m) + spark * 0.7) * vis;
+          rad = base * (0.5 + 0.95 * depth) * (1 + spark * 0.9);
+        } else {
+          alpha = (0.04 + 0.16 * Math.pow(depth, 1.5)) * (0.5 + 0.5 * wave) * (1 - 0.5 * m) * vis;
+          rad = base * (0.28 + 0.4 * depth);
+        }
+        if (p.v) {
+          var e = Math.min(1, Math.max(0, (m - p.dl) / 0.6));
+          e = e * e * (3 - 2 * e);
+          if (e > 0) {
+            sx = x1 + (p.tx - x1) * e;
+            sy = y2 + (p.ty - y2) * e;
+            var dv = depth + (1 - depth) * e;
+            var shine = 0.5 + 0.5 * Math.sin(t * 0.004 + p.ph * 3 + sy * 5);
+            var va = (0.5 + 0.5 * dv) * (0.65 + 0.35 * shine) + spark * 0.4 + fl * 0.5;
+            var vr = base * (1.3 + 0.5 * dv) * (1 + spark * 0.4);
+            alpha = alpha * (1 - e) + va * e;
+            rad = rad * (1 - e) + vr * e;
+          }
+        }
+        if (alpha < 0.01) continue;
+        if (alpha > 1) alpha = 1;
+        ctx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(c + sx * R, c + sy * R, rad, 0, 6.2832);
+        ctx.fill();
+      }
+      if (fu >= 0) {
+        ctx.save();
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(255,255,255,0.95)';
+        ctx.shadowBlur = px * 0.045;
+        ctx.lineWidth = px * 0.014;
+        ctx.strokeStyle = 'rgba(255,255,255,' + Math.min(1, fl + 0.1 * (1 - fu)).toFixed(3) + ')';
+        for (var bi = 0; bi < bolts.length; bi++) {
+          var bp = bolts[bi];
+          var upto = Math.max(1, Math.ceil(grow * (bp.length - 1)));
+          ctx.beginPath();
+          ctx.moveTo(c + bp[0][0] * R, c + bp[0][1] * R);
+          for (var si = 1; si <= upto; si++) ctx.lineTo(c + bp[si][0] * R, c + bp[si][1] * R);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+    }
+    function resize() {
+      var rect = canvas.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      px = Math.round(rect.width * dpr);
+      canvas.width = px;
+      canvas.height = px;
+      draw(reduce ? 5000 : performance.now());
+    }
+    function step(t) {
+      var dt = lastFrame ? Math.min(50, t - lastFrame) : 16;
+      lastFrame = t;
+      if (!dragging) {
+        yaw += (0.00022 + vel) * dt;
+        vel *= Math.pow(0.08, dt / 1000);
+        pitch += (-0.4 - pitch) * (1 - Math.pow(0.25, dt / 1000));
+      }
+    }
+    function loop(t) { step(t); draw(t); raf = requestAnimationFrame(loop); }
+    function start() { if (!running && !reduce) { running = true; raf = requestAnimationFrame(loop); } }
+    function stop() { running = false; cancelAnimationFrame(raf); }
+    // Tap: start the V and lightning (or add a flash while the V is held). Drag: spin the sphere.
+    function trigger() {
+      if (reduce) return;
+      var now = performance.now();
+      var qq = seqStart === null ? PERIOD : now - seqStart;
+      if (qq >= DUR) { seqStart = now; seqId++; }
+      else if (qq >= 1700 && qq < 4600) { manualStart = now; manualId++; }
+    }
+    var downX = 0, downY = 0, downT = 0, lastX = 0, lastY = 0, lastT = 0, pid = null;
+    canvas.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      pid = e.pointerId;
+      try { canvas.setPointerCapture(pid); } catch (err) {}
+      downX = lastX = e.clientX;
+      downY = lastY = e.clientY;
+      downT = lastT = e.timeStamp;
+      vel = 0;
+      canvas.style.cursor = 'grabbing';
+    });
+    canvas.addEventListener('pointermove', function (e) {
+      if (!dragging || e.pointerId !== pid) return;
+      var mx = e.clientX - lastX, my = e.clientY - lastY;
+      var mt = Math.max(1, e.timeStamp - lastT);
+      yaw += mx * 0.008;
+      pitch = Math.max(-1.2, Math.min(1.2, pitch - my * 0.008));
+      vel = 0.7 * vel + 0.3 * (mx * 0.008 / mt);
+      lastX = e.clientX; lastY = e.clientY; lastT = e.timeStamp;
+      if (reduce) draw(5000);
+    });
+    function endDrag(e, cancelled) {
+      if (!dragging) return;
+      dragging = false;
+      canvas.style.cursor = 'grab';
+      if (e.timeStamp - lastT > 80) vel = 0;
+      if (!cancelled && Math.hypot(e.clientX - downX, e.clientY - downY) < 8 && e.timeStamp - downT < 600) { vel = 0; trigger(); }
+    }
+    canvas.addEventListener('pointerup', function (e) { endDrag(e, false); });
+    canvas.addEventListener('pointercancel', function (e) { endDrag(e, true); });
+    window.addEventListener('resize', resize);
+    resize();
+    // Exact borders: country outlines from a map library (scripts only, so it works inside the page sandbox).
+    // If anything fails to load, the built-in coarse map stays.
+    function cleanStray() {
+      var nodes = document.body.children;
+      for (var n = nodes.length - 1; n >= 0; n--) {
+        if (nodes[n].tagName && nodes[n].tagName.toLowerCase() === 'svg') nodes[n].parentNode.removeChild(nodes[n]);
+      }
+    }
+    function loadScript(src, ok, fail) {
+      var el = document.createElement('script');
+      el.src = src;
+      el.async = true;
+      el.onload = ok;
+      el.onerror = fail;
+      document.head.appendChild(el);
+    }
+    function buildExact() {
+      try {
+        var DM = window.Datamap, tj = window.topojson;
+        var topo = DM && DM.prototype && DM.prototype.worldTopo;
+        if (!topo || !tj || !topo.objects) return false;
+        var fc = tj.feature(topo, topo.objects[Object.keys(topo.objects)[0]]);
+        var feats = fc.features || [fc];
+        var W = 1440, H = 720;
+        var cv = document.createElement('canvas');
+        cv.width = W; cv.height = H;
+        var g = cv.getContext('2d');
+        g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+        g.fillStyle = '#fff';
+        feats.forEach(function (f) {
+          var gm = f.geometry;
+          if (!gm) return;
+          var polys = gm.type === 'Polygon' ? [gm.coordinates] : gm.type === 'MultiPolygon' ? gm.coordinates : [];
+          polys.forEach(function (poly) {
+            g.beginPath();
+            poly.forEach(function (ring) {
+              for (var u2 = 0; u2 < ring.length; u2++) {
+                var gx = (ring[u2][0] + 180) / 360 * W, gy = (90 - ring[u2][1]) / 180 * H;
+                if (u2) g.lineTo(gx, gy); else g.moveTo(gx, gy);
+              }
+              g.closePath();
+            });
+            g.fill('evenodd');
+          });
+        });
+        var data = g.getImageData(0, 0, W, H).data;
+        var hits = 0;
+        for (var d0 = 0; d0 < data.length; d0 += 4 * 97) if (data[d0] > 127) hits++;
+        if (hits < 200) return false;
+        sampler = function (lat, lon) {
+          var gx2 = Math.min(W - 1, Math.max(0, Math.floor((lon + 180) / 360 * W)));
+          var gy2 = Math.min(H - 1, Math.max(0, Math.floor((90 - lat) / 180 * H)));
+          return data[(gy2 * W + gx2) * 4] > 127;
+        };
+        if (reduce) { applyMask(); draw(5000); } else { pendingMask = true; }
+        return true;
+      } catch (err) { return false; }
+    }
+    (function loadExact() {
+      var base = 'https://cdnjs.cloudflare.com/ajax/libs/';
+      var files = ['datamaps/0.5.9/datamaps.world.hires.min.js', 'datamaps/0.5.9/datamaps.world.min.js', 'datamaps/0.5.9/datamaps.all.min.js'];
+      function tryFile(n) {
+        if (n >= files.length) { cleanStray(); return; }
+        loadScript(base + files[n], function () {
+          cleanStray();
+          if (!buildExact()) tryFile(n + 1);
+        }, function () { tryFile(n + 1); });
+      }
+      loadScript(base + 'd3/3.5.17/d3.min.js', function () {
+        loadScript(base + 'topojson/1.6.20/topojson.min.js', function () { tryFile(0); }, function () {});
+      }, function () {});
+    })();
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { if (e[0].isIntersecting) start(); else stop(); }).observe(canvas);
+    } else {
+      start();
+    }
+  })();
+</script>
+
+</body></html>
